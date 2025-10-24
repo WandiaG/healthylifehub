@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {--color-background-color: #ffe5ec;
+        --color-primary-color: #590d22;
+        --color-secondary-color: #c9184a;
+        --color-success-color: #28a745;
+        --color-danger-color: #dc3545;
+        --color-warning-color: #ffc107;
+        --color-info-color: #17a2b8;
+        --color-border-color: #ff8fa3;
+
+}
+
+@layer base {
+  html {
+    @apply bg-background-color;
+  }
+
+  body {
+    @apply bg-background-color;
+  }
+}

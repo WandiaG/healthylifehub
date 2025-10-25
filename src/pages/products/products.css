@@ -1,0 +1,14 @@
+@import "../../styles.css";
+
+.product-card {
+    @apply bg-white shadow-lg rounded-lg p-2 m-4 w-full flex items-center flex-col gap-3;
+}
+
+.product-card:hover {
+    @apply bg-border-color;
+}
+
+.product-grid {
+    @apply gap-3 grid m-4 p-2;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}

@@ -1,1 +1,18 @@
-<p>products works!</p>
+<div>
+    <div class="product-grid">
+        @for(item of products(); track item.id){
+            <div class="product-card">
+                <div class="product-image">
+                    <img class="w-full h-350px" src="{{item.image}}" alt="{{item.name}} ">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">{{item.name}}</div>
+                    <div class="product-description">{{item.description}}</div>
+                    <div class="product-price text-2xl text-primary-color font-bold">${{item.price}}</div>
+                    <div class="product-benefits">{{item.benefits}}</div>
+                </div>
+            </div>
+        }
+
+</div>
+

@@ -1,11 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, signal, inject, OnInit } from '@angular/core';
+import { Product } from '../../models/product';
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-products',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
-export class Products {
+export class Products implements OnInit {
+  products = signal<Product[]>([]);
+  loading = signal<boolean>(true);
+  error = signal<string | null>(null);
+  
+  url = 'https://script.google.com/macros/s/AKfycbyhp2QdTsdVjqFv1qPxSAmvY5tGdtUu7xwjjvKn-0wNtikMysSnWHAER97kEVJYau4mLA/exec';
 
+  private http = inject(HttpClient);
+
+  ngOnInit(): void {
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.loading.set(true);
+    this.error.set(null);
+    
+    this.http.get<{ success: boolean; data: Product[]; count: number }>(this.url)
+      .subscribe({
+        next: (response) => {
+          if (response.success && response.data) {
+            this.products.set(response.data);
+          } else {
+            this.error.set('Failed to load products');
+          }
+          console.log(response.data)
+          this.loading.set(false);
+        },
+        error: (err) => {
+          console.error('Error fetching products:', err);
+          this.error.set('An error occurred while loading products');
+          this.loading.set(false);
+        }
+      });
+  }
 }

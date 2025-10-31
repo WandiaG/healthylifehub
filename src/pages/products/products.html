@@ -1,17 +1,19 @@
 <div>
     <div class="product-grid">
-        @for(item of products(); track item.id){
-            <div class="product-card">
+        @for(item of products(); track item.id; let i = $index){
+            <div class="product-card" [style.--i]="i" animate.enter="fadeIn" animate.leave="fadeOut">
                 <div class="product-image">
-                    <img class="w-full h-350px" src="{{item.image}}" alt="{{item.name}} ">
+                    <img class="w-[300px] h-[300px] rounded-t-lg" [src]="item.image" alt="{{item.name}} ">
                 </div>
                 <div class="product-info">
                     <div class="product-name">{{item.name}}</div>
                     <div class="product-description">{{item.description}}</div>
-                    <div class="product-price text-2xl text-primary-color font-bold">${{item.price}}</div>
-                    <div class="product-benefits">{{item.benefits}}</div>
+                    <div class="product-price text-2xl text-primary-color font-bold">KSH {{item.price}}</div>
+                    <div class="product-benefits flex items-center">{{item.benefits}}</div>
                 </div>
-            </div>
+                div class="product-button">
+                    <button class="w-[80%] p-3 shadow-ld bg-pink-400 rounded-md font-bold font-serif text-lg leading-relaxed hover:bg-pink-300 cursor-pointer">Buy Now</button>
+            </div>  
         }
 
 </div>

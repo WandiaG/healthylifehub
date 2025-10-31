@@ -3,12 +3,12 @@
 @reference "../../styles.css";
 
 .header {
-  @apply h-16 flex flex-row justify-between items-center w-[92%] mx-auto shadow-md p-2;  
+  @apply h-16 flex flex-row justify-between items-center w-[92%] mx-auto shadow-md p-2 rounded-lg;  
 }
 
 .header-logo {
-  @apply flex flex-row items-center text-2xl ;
+  @apply flex flex-row items-center text-2xl font-serif font-bold;
 }
 .header-menu {
-  @apply flex flex-row items-center gap-2 text-2xl;  
+  @apply flex flex-row items-center gap-4 text-2xl font-serif font-bold;  
 }

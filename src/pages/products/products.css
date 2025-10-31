@@ -5,10 +5,35 @@
 }
 
 .product-card:hover {
-    @apply bg-border-color;
+    @apply bg-gray-200;
 }
 
 .product-grid {
     @apply gap-3 grid m-4 p-2;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+@keyframe fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.fadeIn {
+    animation: fade-in 1s ease-in-out;
+    animation-delay: calc(var(--i)*150ms)
+}
+.fadeOut {
+    animation: fade-in 1s ease-in-out reverse;
+}
+.product-name {
+    @apply text-2xl font-bold text-green-500;
+}
+
+.product-description {
+    @apply text-sm;
+}
+.product-infor {
+    @apply flex flex-col gap-2 justify-start;
 }

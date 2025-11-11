@@ -1,5 +1,5 @@
 import { Component, signal, inject, OnInit } from '@angular/core';
-import { Product } from '../../models/product';
+import { ProductModel } from '../../models/product';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 
@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './products.css',
 })
 export class Products implements OnInit {
-  products = signal<Product[]>([]);
+  products = signal<ProductModel[]>([]);
   loading = signal<boolean>(true);
   error = signal<string | null>(null);
   
@@ -26,7 +26,7 @@ export class Products implements OnInit {
     this.loading.set(true);
     this.error.set(null);
     
-    this.http.get<{ success: boolean; data: Product[]; count: number }>(this.url)
+    this.http.get<{ success: boolean; data: ProductModel[]; count: number }>(this.url)
       .subscribe({
         next: (response) => {
           if (response.success && response.data) {
@@ -38,7 +38,7 @@ export class Products implements OnInit {
           this.loading.set(false);
         },
         error: (err) => {
-          console.error('Error fetching products:', err);
+          console.error('Error fetching the products:', err);
           this.error.set('An error occurred while loading products');
           this.loading.set(false);
         }
